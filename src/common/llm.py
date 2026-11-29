@@ -19,7 +19,7 @@ def _gemini(model: str, timeout: int = 30, **kwargs) -> ChatGoogleGenerativeAI:
 
 def get_model(temperature: float | None = None) -> BaseChatModel:
     extra = {} if temperature is None else {"temperature": temperature}
-    lite = _gemini("gemini-3.5-flash-lite", timeout=20, **extra)
+    lite = _gemini("gemini-3.5-flash-lite", timeout=20)
     flash = _gemini("gemini-3.8-flash", thinking_level="low", **extra)
-    hydrogen = _gemini("gemini-4-hydrogen", **extra)
+    hydrogen = _gemini("gemini-4-hydrogen")
     return lite.with_fallbacks([flash, hydrogen])
