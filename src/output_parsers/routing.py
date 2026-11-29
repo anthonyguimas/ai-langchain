@@ -7,8 +7,7 @@ PERGUNTA_EXEMPLO = "Me diga quanto está o dollar."
 SYSTEM_PROMPT = (
     "Se a pergunta do usuário for relacionado ao setor financeiro, a escolha deve ser 1, "
     "caso contrário a escolha pode ser qualquer numero diferente de 1.\n"
-    "{format_instructions}\n"
-    "Pergunta Usuário: {pergunta_user}"
+    "{format_instructions}"
 )
 
 
@@ -19,6 +18,6 @@ class Rota(BaseModel):
 
 def build_routing_prompt(parser: BaseOutputParser) -> ChatPromptTemplate:
     return ChatPromptTemplate(
-        [("system", SYSTEM_PROMPT)],
+        [("system", SYSTEM_PROMPT), ("human", "{pergunta_user}")],
         partial_variables={"format_instructions": parser.get_format_instructions()},
     )
