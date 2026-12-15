@@ -1,8 +1,11 @@
 beautifulsoup4==4.15.0
-langchain==1.5.2
 langchain-community==0.4.2
 langchain-core==1.8.4
+langchain-experimental==0.4.2
 langchain-google-genai==4.5.2
+langchain-text-splitters==1.2.0
+langchain==1.5.2
 pydantic==2.14.4
 pypdf==7.3.0
 python-dotenv==1.2.4
+tiktoken==0.14.0
