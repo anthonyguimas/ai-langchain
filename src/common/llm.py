@@ -2,7 +2,7 @@ import os
 
 from dotenv import load_dotenv
 from langchain_core.language_models import BaseChatModel
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 
 load_dotenv()
 
@@ -23,3 +23,10 @@ def get_model(temperature: float | None = None) -> BaseChatModel:
     flash = _gemini("gemini-3.8-flash", thinking_level="low", **extra)
     hydrogen = _gemini("gemini-4-hydrogen")
     return lite.with_fallbacks([flash, hydrogen])
+
+
+def get_embeddings() -> GoogleGenerativeAIEmbeddings:
+    return GoogleGenerativeAIEmbeddings(
+        model="gemini-embedding-2-preview",
+        google_api_key=os.getenv("GEMINI_API_KEY"),
+    )
